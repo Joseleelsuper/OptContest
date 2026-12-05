@@ -9,7 +9,8 @@
 
 namespace {
 using Clock = std::chrono::steady_clock;
-constexpr double cpu_budget = 57;
+constexpr auto wall_budget = std::chrono::seconds(60);
+constexpr auto search_budget = wall_budget - std::chrono::seconds(1);
 constexpr int open_id = 100, optimize_id = 101, ordered_id = 102, chart_id = 103;
 constexpr COLORREF background = RGB(245, 247, 250);
 constexpr COLORREF ink = RGB(21, 37, 55);
@@ -109,7 +110,7 @@ struct App {
     bool create() {
         dpi = GetDpiForWindow(window);
         heading = control(L"STATIC", L"OptContest A2");
-        preset = control(L"STATIC", L"Iterated Greedy r400 · 57 s de CPU");
+        preset = control(L"STATIC", L"Iterated Greedy r400 · 60 s de reloj");
         filename = control(L"STATIC", L"Abre una instancia TXT para empezar", SS_ENDELLIPSIS);
         open = control(L"BUTTON", L"Abrir TXT…", WS_TABSTOP | BS_PUSHBUTTON, open_id);
         optimize = control(L"BUTTON", L"Optimizar", WS_TABSTOP | BS_DEFPUSHBUTTON, optimize_id);
@@ -222,8 +223,11 @@ struct App {
             if (CommDlgExtendedError()) MessageBoxW(window, L"No se pudo abrir el selector de archivos", L"OptContest", MB_ICONERROR);
             return;
         }
+        load_instance(path.data());
+    }
+
+    void load_instance(const std::filesystem::path& selected) {
         try {
-            const std::filesystem::path selected(path.data());
             std::ifstream file(selected, std::ios::binary);
             auto loaded = read_instance(file);
             clear_result();
@@ -284,13 +288,13 @@ struct App {
 
     static bool check_budget(const Search& search, void* data) {
         auto& run = *static_cast<RunContext*>(data);
-        if (run.stop.stop_requested()) return true;
-        const double used = thread_cpu() - run.cpu_start;
-        if (used >= run.next_sample) {
+        const double wall = elapsed(run.start);
+        if (run.stop.stop_requested() || wall >= search_budget.count()) return true;
+        if (wall >= run.next_sample) {
             run.app.publish(run.snapshot(search));
-            run.next_sample = used + 0.2;
+            run.next_sample = wall + 0.2;
         }
-        return used >= search.cpu_limit;
+        return false;
     }
 
     void optimize_or_cancel() {
@@ -310,7 +314,8 @@ struct App {
                     RunContext context{*this, stop, start, thread_cpu()};
                     std::random_device entropy;
                     const std::uint64_t seed = (std::uint64_t(entropy()) << 32) ^ entropy();
-                    Search search(instance.jobs, instance.machines, instance.durations, seed, cpu_budget, std::numeric_limits<Cost>::max());
+                    Search search(instance.jobs, instance.machines, instance.durations, seed,
+                                  std::numeric_limits<double>::infinity(), std::numeric_limits<Cost>::max());
                     search.budget_reached = check_budget;
                     search.budget_context = &context;
                     ig_search<6, 100, 400>(search);
@@ -348,7 +353,8 @@ struct App {
                 samples.push_back({next.cpu, fmed});
                 InvalidateRect(chart, nullptr, FALSE);
             }
-            const int budget_used = int(std::clamp(next.cpu / cpu_budget, 0.0, 1.0) * 1000);
+            const int budget_used = next.done && !next.cancelled ? 1000
+                : int(std::clamp(next.wall / wall_budget.count(), 0.0, 1.0) * 1000);
             SendMessageW(progress, PBM_SETPOS, budget_used, 0);
             displayed = std::move(next);
             if (changed) {
@@ -518,6 +524,13 @@ LRESULT CALLBACK window_proc(HWND window, UINT kind, WPARAM wparam, LPARAM lpara
 }
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
+    const auto stdout_type = GetFileType(GetStdHandle(STD_OUTPUT_HANDLE));
+    if (stdout_type == FILE_TYPE_PIPE || stdout_type == FILE_TYPE_DISK) {
+        char program[] = "optcontestA2";
+        char* args[] = {program, nullptr};
+        return run(1, args, ig_search<6, 100, 400>, "ig", true, search_budget);
+    }
+
     INITCOMMONCONTROLSEX controls{sizeof(controls), ICC_LISTVIEW_CLASSES | ICC_PROGRESS_CLASS};
     if (!InitCommonControlsEx(&controls)) return 1;
     WNDCLASSW window_class{};
@@ -539,6 +552,13 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
                                   nullptr, nullptr, instance, &app);
     if (!window) return 1;
     ShowWindow(window, show);
+    std::array<wchar_t, 32768> executable{};
+    const auto length = GetModuleFileNameW(nullptr, executable.data(), DWORD(executable.size()));
+    if (length && length < executable.size()) {
+        auto test = std::filesystem::path(executable.data()).parent_path() / L"test.txt";
+        std::error_code file_error;
+        if (std::filesystem::is_regular_file(test, file_error)) app.load_instance(test);
+    }
     MSG message{};
     while (GetMessageW(&message, nullptr, 0, 0) > 0) {
         if (!IsDialogMessageW(window, &message)) {

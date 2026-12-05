@@ -1,6 +1,6 @@
 {
   "archive": "optcontestA2.zip",
-  "archive_sha256": "beba58faa11bbf6c584b373781855739382ff452518e735c140ce0895f73aae3",
+  "archive_sha256": "dddf6044d73bbf019823d2c1286019a62dc14d20a136fb8fd9c80abd7bd95723",
   "instance": "instances/tuning-validation/01.txt",
   "arguments": [],
   "environment_path": "Windows System32 only",
@@ -11,75 +11,40 @@
       "run": 1,
       "contended": true,
       "output_lines": 3,
-      "fmed": 3175.08,
-      "integer_cost": 238131,
-      "solver_cpu_seconds": 27.53125,
-      "external_cpu_seconds": 27.5625,
-      "wall_seconds": 59.618118999991566,
-      "sequence": [3, 13, 58, 30, 26, 19, 32, 44, 53, 21, 45, 63, 15, 47, 39, 70, 35, 28, 42, 51, 57, 14, 71, 2, 66, 75, 64, 68, 6, 34, 23, 54, 67, 49, 60, 5, 27, 36, 16, 59, 46, 56, 17, 38, 41, 74, 24, 4, 72, 50, 37, 73, 48, 62, 22, 52, 11, 10, 69, 7, 31, 18, 12, 43, 9, 55, 61, 20, 8, 40, 29, 65, 25, 1, 33]
+      "fmed": 3173.4533333333334,
+      "integer_cost": 238009,
+      "solver_cpu_seconds": 28.34375,
+      "external_cpu_seconds": 28.34375,
+      "wall_seconds": 59.36746550002135,
+      "sequence": [13, 3, 44, 26, 19, 15, 58, 47, 42, 51, 14, 2, 6, 57, 53, 4, 21, 46, 41, 23, 39, 54, 64, 32, 30, 66, 67, 16, 49, 12, 7, 61, 34, 71, 69, 27, 60, 59, 28, 43, 5, 24, 17, 11, 70, 38, 68, 36, 74, 35, 75, 63, 52, 72, 50, 37, 73, 48, 62, 45, 22, 10, 8, 56, 65, 25, 20, 29, 9, 55, 31, 18, 40, 1, 33]
     },
     {
       "run": 1,
       "contended": false,
       "output_lines": 3,
-      "fmed": 3170.9733333333334,
-      "integer_cost": 237823,
-      "solver_cpu_seconds": 54.34375,
-      "external_cpu_seconds": 54.34375,
-      "wall_seconds": 59.34600029990543,
-      "sequence": [13, 58, 30, 3, 44, 26, 19, 23, 66, 75, 35, 57, 39, 54, 45, 32, 42, 51, 14, 2, 6, 53, 56, 17, 15, 38, 59, 46, 24, 70, 67, 49, 16, 34, 47, 4, 22, 71, 69, 37, 7, 61, 64, 68, 36, 27, 50, 60, 48, 5, 63, 73, 74, 21, 28, 43, 18, 11, 10, 29, 9, 31, 12, 62, 41, 8, 52, 40, 72, 20, 55, 65, 1, 25, 33]
-    },
-    {
-      "run": 2,
-      "contended": false,
-      "output_lines": 3,
-      "fmed": 3173.04,
-      "integer_cost": 237978,
-      "solver_cpu_seconds": 54.578125,
-      "external_cpu_seconds": 54.609375,
-      "wall_seconds": 59.036179100046866,
-      "sequence": [13, 3, 44, 26, 19, 15, 58, 47, 70, 51, 30, 53, 35, 28, 57, 39, 42, 49, 45, 4, 75, 34, 56, 54, 71, 2, 36, 38, 41, 66, 23, 16, 14, 21, 46, 68, 60, 5, 27, 12, 7, 61, 32, 9, 64, 69, 37, 43, 17, 73, 6, 74, 48, 24, 62, 22, 52, 11, 10, 63, 65, 67, 59, 8, 31, 72, 40, 50, 29, 20, 55, 25, 18, 1, 33]
-    },
-    {
-      "run": 3,
-      "contended": false,
-      "output_lines": 3,
-      "fmed": 3178.3333333333335,
-      "integer_cost": 238375,
-      "solver_cpu_seconds": 54.421875,
-      "external_cpu_seconds": 54.421875,
-      "wall_seconds": 59.03526829998009,
-      "sequence": [13, 58, 30, 3, 23, 26, 54, 19, 15, 44, 53, 35, 57, 39, 21, 56, 71, 2, 32, 47, 42, 51, 14, 41, 4, 6, 36, 9, 16, 49, 45, 46, 24, 66, 11, 28, 75, 5, 64, 68, 27, 17, 38, 70, 43, 61, 63, 34, 52, 67, 69, 60, 48, 59, 22, 7, 31, 72, 50, 37, 73, 12, 62, 10, 8, 40, 74, 18, 20, 55, 65, 1, 29, 25, 33]
-    },
-    {
-      "run": 4,
-      "contended": false,
-      "output_lines": 3,
-      "fmed": 3169.3866666666668,
-      "integer_cost": 237704,
-      "solver_cpu_seconds": 55.859375,
-      "external_cpu_seconds": 55.890625,
-      "wall_seconds": 59.057765499921516,
-      "sequence": [13, 3, 44, 26, 19, 15, 39, 45, 58, 30, 32, 47, 42, 49, 16, 14, 35, 41, 23, 66, 75, 64, 54, 2, 4, 6, 53, 21, 5, 28, 24, 70, 51, 67, 74, 61, 71, 20, 57, 27, 50, 46, 34, 17, 60, 37, 73, 43, 62, 59, 36, 22, 9, 56, 11, 10, 69, 63, 7, 12, 8, 65, 72, 48, 25, 55, 52, 38, 18, 68, 29, 31, 40, 1, 33]
-    },
-    {
-      "run": 5,
-      "contended": false,
-      "output_lines": 3,
-      "fmed": 3173.2266666666665,
-      "integer_cost": 237992,
-      "solver_cpu_seconds": 54.234375,
-      "external_cpu_seconds": 54.265625,
-      "wall_seconds": 59.03907319996506,
-      "sequence": [13, 3, 44, 26, 19, 15, 58, 30, 14, 27, 54, 2, 51, 57, 6, 53, 23, 56, 49, 16, 39, 45, 35, 59, 28, 42, 66, 75, 34, 71, 60, 43, 5, 47, 24, 70, 11, 67, 68, 36, 62, 17, 38, 41, 32, 4, 74, 21, 7, 61, 52, 72, 50, 37, 73, 12, 48, 10, 9, 69, 46, 63, 65, 8, 31, 18, 22, 25, 64, 20, 29, 55, 40, 1, 33]
+      "fmed": 3178.733333333333,
+      "integer_cost": 238405,
+      "solver_cpu_seconds": 55.8125,
+      "external_cpu_seconds": 55.8125,
+      "wall_seconds": 59.399923000019044,
+      "sequence": [13, 58, 30, 3, 44, 26, 19, 15, 51, 45, 47, 23, 54, 39, 2, 4, 49, 12, 28, 53, 35, 21, 16, 75, 66, 46, 32, 42, 60, 5, 34, 6, 57, 7, 56, 71, 70, 38, 59, 27, 36, 9, 43, 61, 52, 14, 63, 67, 69, 22, 37, 31, 72, 68, 73, 48, 74, 24, 50, 62, 41, 11, 10, 8, 64, 17, 29, 20, 55, 40, 18, 65, 25, 1, 33]
     }
   ],
-  "binary_sha256": "c835e9c1c9e1a513b95b15ce45c806cbd04824686bf91aa81de98af170f1045a",
-  "release": "v1.0.1",
+  "binary_sha256": "5ab6f7556e8b8e00226ca21973ca28d9ba66f1071b2c2b5ab954ca87178dc84e",
+  "release": "v1.1.1",
   "operating_system": "Windows 11 Pro x64",
   "processor": "Intel Core i7-13620H",
   "search_cutoff_seconds": 59,
-  "wall_measurement": "Elapsed time from before process creation through exit",
-  "cpu_measurement": "Windows Job Object accounting",
-  "contention": "Solver and a CPU-bound process pinned to the same logical processor"
+  "sample_sha256": "9a8976c69571568d2a359101e4e04b7039a1b1549f2128c091b5071a9da37b16",
+  "wall_measurement": "Automated runs measured from before process creation through exit",
+  "cpu_measurement": "Windows Job Object accounting in automated mode",
+  "contention": "Solver and a CPU-bound process pinned to the same logical processor",
+  "gui_run": {
+    "status": "completed",
+    "wall_seconds": 59,
+    "worker_cpu_seconds": 58.703,
+    "displayed_fmed": 3178.107,
+    "integer_cost": 238358,
+    "sequence": [13, 58, 30, 3, 44, 26, 19, 23, 49, 63, 39, 45, 42, 66, 15, 75, 51, 47, 34, 56, 54, 17, 32, 16, 2, 57, 14, 27, 53, 35, 68, 62, 36, 28, 67, 60, 74, 21, 46, 7, 41, 24, 4, 73, 50, 70, 38, 59, 22, 37, 43, 61, 5, 71, 69, 29, 48, 10, 9, 11, 55, 65, 72, 64, 6, 20, 12, 8, 52, 25, 40, 31, 18, 1, 33]
+  }
 }

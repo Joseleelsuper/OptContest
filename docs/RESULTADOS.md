@@ -2,9 +2,9 @@
 
 ## Candidato publicado
 
-**Equipo A2: C++20, Iterated Greedy secuencial, destruccion de 6 ordenes, temperatura max(1, 0.01 x coste inicial), reinicio tras 400 ciclos sin mejora global y un limite de 60 segundos de reloj en la entrega v1.0.1.**
+**Equipo A2: C++20, Iterated Greedy secuencial, destruccion de 6 ordenes, temperatura max(1, 0.01 x coste inicial), reinicio tras 400 ciclos sin mejora global y un limite de 60 segundos de reloj en la entrega grafica v1.1.1.**
 
-Las comparaciones de este documento usaron un presupuesto de 57 segundos de CPU. La entrega v1.0.1 cambia el limite de ejecucion y mantiene el candidato `cpp-ig-r400`. La entrada de entrega llama expresamente a `ig_search<6,100,400>`; la funcion base del laboratorio conserva el reinicio a 200. El ejecutable se enlaza estaticamente con los runtimes de GCC/MinGW para funcionar con las DLL del propio Windows.
+Las comparaciones de este documento usaron un presupuesto de 57 segundos de CPU. La entrega grafica v1.1.1 cambia el limite de ejecucion y mantiene el candidato `cpp-ig-r400`. La entrada de entrega llama expresamente a `ig_search<6,100,400>`; la funcion base del laboratorio conserva el reinicio a 200. El ejecutable se enlaza estaticamente con los runtimes de GCC/MinGW para funcionar con las DLL del propio Windows.
 
 ## Que se minimiza
 

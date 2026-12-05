@@ -126,14 +126,50 @@ def run(folder):
     print(json.dumps(decision, indent=2), flush=True)
 
 
-def build_gui():
-    binary = ROOT / "build/OptContest-GUI.exe"
+def build_gui(binary=ROOT / "build/OptContest-GUI.exe", sources=ROOT):
     binary.parent.mkdir(parents=True, exist_ok=True)
-    resource = binary.with_suffix(".o")
-    bench.call(["windres", "-I", ROOT / "gui", "-i", ROOT / "gui/app.rc", "-O", "coff", "-o", resource])
-    bench.call(["g++", *FLAGS, "-D_WIN32_WINNT=0x0A00", "-static", "-municode", "-mwindows", ROOT / "gui/main.cpp", resource,
-                "-o", binary, "-lcomctl32", "-lcomdlg32", "-lgdi32"])
+    with tempfile.TemporaryDirectory(prefix="optcontest-gui-resource-") as directory:
+        resource = Path(directory) / "app.o"
+        bench.call(["windres", "-I", sources / "gui", "-i", sources / "gui/app.rc", "-O", "coff", "-o", resource])
+        bench.call(["g++", *FLAGS, "-D_WIN32_WINNT=0x0A00", "-static", "-municode", "-mwindows",
+                    sources / "gui/main.cpp", resource, "-o", binary, "-lcomctl32", "-lcomdlg32", "-lgdi32"])
     return binary
+
+
+def zip_delivery(folder, name):
+    archive = folder.parent / f"{name}.zip"
+    with archive.open("xb") as output, zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as bundle:
+        for path in sorted(folder.rglob("*")):
+            if path.is_file():
+                bundle.write(path, path.relative_to(folder).as_posix())
+    archive.with_suffix(".zip.sha256").write_text(f"{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n", encoding="ascii")
+    return archive
+
+
+def export_gui(destination=None):
+    folder = Path(destination).resolve() if destination else ROOT / "submission/gui/A2"
+    folder.mkdir(parents=True, exist_ok=False)
+    for name in ("gui/main.cpp", "gui/app.rc", "gui/app.manifest", "solvers/cpp/core.hpp", "solvers/cpp/ig.hpp", "LICENSE"):
+        target = folder / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, target)
+    build_gui(folder / "optcontestA2.exe", folder)
+    (folder / "leeme.txt").write_text(
+        "OptContest A2, aplicacion grafica para Windows 11 x64.\n\n"
+        "Extrae el ZIP, coloca test.txt junto a optcontestA2.exe y abre el ejecutable.\n"
+        "Pulsa Optimizar para ver la evolucion y consultar el Fmed, la CPU y la mejor secuencia.\n"
+        "Puedes cargar otro archivo con Abrir TXT. La ventana conserva el resultado.\n"
+        "El limite es de 60 segundos de reloj. La busqueda se detiene a partir de los 59 s.\n\n"
+        "Para una evaluacion automatica, captura la salida del ejecutable desde la carpeta de test.txt.\n"
+        "En PowerShell: .\\optcontestA2.exe | Out-Host\n"
+        "Salida en tres lineas: Fmed, segundos de CPU del proceso y secuencia desde 1.\n\n"
+        "Compilacion opcional con GCC/MinGW x64 y C++20, desde la carpeta del ZIP.\n"
+        "windres -I gui -i gui/app.rc -O coff -o app.o\n"
+        f"g++ {' '.join(FLAGS)} -D_WIN32_WINNT=0x0A00 -static -municode -mwindows gui/main.cpp app.o "
+        "-o optcontestA2.exe -lcomctl32 -lcomdlg32 -lgdi32\n",
+        encoding="utf-8",
+    )
+    return zip_delivery(folder, "optcontestA2")
 
 
 def export(team, destination=None):
@@ -167,11 +203,7 @@ def export(team, destination=None):
         f"Compilacion opcional con GCC/MinGW y C++20:\ng++ {' '.join(flags)} {name}.cpp -o {name}.exe\n\n"
         f"Comprobacion reproducible por evaluaciones:\n.\\{name}.exe --seed 42 --max-evaluations 2000000\n",
         encoding="utf-8")
-    archive = folder.parent / f"{name}.zip"
-    with archive.open("xb") as output, zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as bundle:
-        for path in sorted(folder.iterdir()): bundle.write(path, path.name)
-    archive.with_suffix(".zip.sha256").write_text(f"{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n", encoding="ascii")
-    return archive
+    return zip_delivery(folder, name)
 
 
 def export_check():
@@ -200,7 +232,17 @@ def export_check():
             try: bench.export("cpp", "ig", team, root / "invalid")
             except ValueError: pass
             else: raise AssertionError(team)
-    print("ZIP A2, nombres, dependencias y equivalencia con r400: correctos", flush=True)
+        gui_archive = export_gui(root / "gui/source")
+        with zipfile.ZipFile(gui_archive) as bundle:
+            bundle.extractall(root / "gui/run")
+        gui_folder = root / "gui/run"
+        (gui_folder / "test.txt").write_text("1 1\n0 7\n", encoding="ascii")
+        result = subprocess.run([str(gui_folder / "optcontestA2.exe")], cwd=gui_folder, env=env,
+                                check=True, capture_output=True, text=True, timeout=5)
+        lines = result.stdout.splitlines()
+        assert len(lines) == 3 and not result.stderr and float(lines[0]) == 7 and lines[2] == "1"
+        assert float(lines[1]) >= 0
+    print("ZIP A2, ejecución automática, dependencias y equivalencia con r400: correctos", flush=True)
 
 
 def checks():
@@ -238,13 +280,15 @@ def checks():
 
 def main():
     parser = argparse.ArgumentParser(description="Ajuste y validación separados, solo C++/IG secuencial")
-    parser.add_argument("action", choices=("check", "run", "export", "build-gui"))
+    parser.add_argument("action", choices=("check", "run", "export", "build-gui", "export-gui"))
     parser.add_argument("--results", type=Path, default=ROOT / "results/ig-tuning")
     parser.add_argument("--team")
     parser.add_argument("--destination", type=Path)
     args = parser.parse_args()
     if args.action == "build-gui":
         print(build_gui())
+    elif args.action == "export-gui":
+        print(export_gui(args.destination))
     elif args.action == "export":
         if args.team is None: parser.error("export requiere --team")
         print(export(args.team, args.destination))

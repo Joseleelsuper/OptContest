@@ -1,48 +1,34 @@
-# Entrega del equipo A2
+# Entrega gráfica del equipo A2
 
-Descarga **optcontestA2.zip** de la [release v1.0.1](https://github.com/Joseleelsuper/OptContest/releases/tag/v1.0.1).
+La aplicación para Windows 11 x64 se distribuye en `optcontestA2.zip`. [Release v1.1.1](https://github.com/Joseleelsuper/OptContest/releases/tag/v1.1.1) · [Instancia de prueba de 75 órdenes y 20 máquinas](https://github.com/Joseleelsuper/OptContest/releases/download/v1.1.1/test.txt)
 
-1. Extrae el ZIP en una carpeta.
-2. Coloca el archivo de evaluación, llamado exactamente `test.txt`, en esa carpeta.
-3. Abre PowerShell en esa carpeta y ejecuta:
+## Uso gráfico
 
-```powershell
-.\optcontestA2.exe
-```
+1. Extrae el ZIP y coloca `test.txt` junto a `optcontestA2.exe`.
+2. Abre el ejecutable con doble clic y pulsa **Optimizar**. Con **Abrir TXT…** puedes elegir otra instancia.
+3. Consulta el Fmed, la CPU consumida por la búsqueda y la secuencia. La ventana conserva el resultado al terminar.
 
-El ejecutable es para Windows 11 x64. No necesita Python, Java, GCC ni DLL de MinGW instalados. No utiliza GPU ni instrucciones AVX2 específicas.
+El límite es de 60 s de reloj desde que pulsas **Optimizar**. La búsqueda se detiene a partir de los 59 s para dejar margen a la actualización final de la ventana.
 
-La salida consta de tres líneas, en este orden:
+## Evaluación automática
 
-1. **Fmed**: suma de finalizaciones en la última máquina dividida entre el número de órdenes.
-2. **CPU**: segundos de CPU del proceso, incluidos arranque e inicialización.
-3. **Secuencia**: todas las órdenes, numeradas desde uno, separadas por espacios.
-
-El límite de la entrega es de **60 segundos de reloj**. El programa mide el tiempo desde su inicio y detiene la búsqueda a partir de los 59 s para escribir la mejor solución encontrada antes de cerrar. La segunda línea indica los segundos de CPU consumidos. El programa usa un hilo y una semilla nueva en cada ejecución normal.
-
-## Archivos del ZIP
-
-- `optcontestA2.exe`: ejecutable listo para evaluar.
-- `optcontestA2.cpp`, `core.hpp`, `ig.hpp`: fuentes de la entrega seleccionada.
-- `leeme.txt`: instrucciones breves.
-- `LICENSE`: licencia del proyecto.
-
-El archivo `test.txt` lo proporciona quien realiza la evaluación; no está incluido en el ZIP. El archivo **optcontest-resultados.zip** de la release contiene evidencia experimental y se distribuye por separado.
-
-## Compilar desde las fuentes
-
-Con GCC/MinGW compatible con C++20, desde la carpeta del ZIP:
+El mismo ejecutable entra en modo automático si se redirige o captura su salida estándar. Lee `test.txt` del directorio de trabajo, busca hasta el corte de reloj y devuelve tres líneas en este orden. En PowerShell puedes reproducirlo desde la carpeta del ejecutable:
 
 ```powershell
-g++ -std=c++20 -O3 -DNDEBUG -static-libgcc -static-libstdc++ -static optcontestA2.cpp -o optcontestA2.exe
+.\optcontestA2.exe | Out-Host
 ```
 
-Los parámetros se fijan en `optcontestA2.cpp` mediante `ig_search<6,100,400>`. El segundo valor se divide entre 10 000: la temperatura es `max(1, 0.01 × coste inicial)`. La variante original de laboratorio sigue usando reinicio a 200 ciclos.
+1. **Fmed**, suma de finalizaciones en la última máquina dividida entre el número de órdenes.
+2. **CPU**, segundos de CPU del proceso incluidos arranque e inicialización.
+3. **Secuencia**, todas las órdenes numeradas desde uno y separadas por espacios.
 
-Para una comprobación rápida y reproducible, el ejecutable admite un presupuesto por evaluaciones:
+## Archivos y compilación
+
+El ZIP contiene `optcontestA2.exe`, `leeme.txt`, la licencia y las fuentes de `gui/` y `solvers/cpp/`. El ejecutable funciona con las bibliotecas de Windows. La instancia de prueba se descarga por separado para que el evaluador pueda proporcionar su propio `test.txt`.
+
+Para reconstruir el ejecutable desde el ZIP, abre PowerShell en la carpeta extraída y usa GCC/MinGW x64 con C++20:
 
 ```powershell
-.\optcontestA2.exe --seed 42 --max-evaluations 2000000
+windres -I gui -i gui/app.rc -O coff -o app.o
+g++ -std=c++20 -O3 -DNDEBUG -static-libgcc -static-libstdc++ -D_WIN32_WINNT=0x0A00 -static -municode -mwindows gui/main.cpp app.o -o optcontestA2.exe -lcomctl32 -lcomdlg32 -lgdi32
 ```
-
-Para el concurso, usa la ejecución normal sin argumentos. No combines los límites de CPU y evaluaciones.

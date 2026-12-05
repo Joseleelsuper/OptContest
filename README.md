@@ -4,27 +4,23 @@ Banco de pruebas para minimizar **Fmed** en un flow shop permutacional: cinco al
 
 ## Entrega A2
 
-La entrega seleccionada es **C++/IG secuencial, destrucción de 6 órdenes, temperatura del 1 % del coste inicial y reinicio tras 400 ciclos sin mejora global**, con un límite de 60 s de reloj por ejecución.
+La entrega es **OptContest A2 para Windows 11 x64**, con Iterated Greedy r400 en un solo hilo y un límite de 60 s de reloj.
 
-Descarga [optcontestA2.zip en la release v1.0.1](https://github.com/Joseleelsuper/OptContest/releases/tag/v1.0.1), extráelo y coloca `test.txt` junto al ejecutable. Desde PowerShell, en esa carpeta:
+Extrae el ZIP, coloca `test.txt` junto a `optcontestA2.exe` y abre el ejecutable con doble clic. La ventana carga la instancia al abrirse. Pulsa **Optimizar** para ver la evolución y consultar el Fmed, la CPU y la mejor secuencia. [Paquete de entrega v1.1.1](https://github.com/Joseleelsuper/OptContest/releases/tag/v1.1.1) · [test.txt de prueba](https://github.com/Joseleelsuper/OptContest/releases/download/v1.1.1/test.txt)
 
-```powershell
-.\optcontestA2.exe
-```
-
-El ejecutable devuelve **Fmed, CPU y secuencia**, en tres líneas, sin necesitar Python ni un compilador. El ZIP contiene también las fuentes necesarias y `leeme.txt`.
+Para evaluación automática, el mismo ejecutable devuelve **Fmed, CPU y secuencia** en tres líneas al capturar su salida desde la carpeta que contiene `test.txt`.
 
 - [Instrucciones de entrega y compilación](docs/ENTREGA.md).
 - [Algoritmos, metodología, resultados y límites de la comparación](docs/RESULTADOS.md).
-- [Notas de la release](docs/RELEASE-v1.0.1.md).
+- [Notas de la release](docs/RELEASE-v1.1.1.md).
 
-Para generar de nuevo el ZIP desde el repositorio, con Python y GCC/MinGW disponibles:
+Para generar el ZIP de entrega desde el repositorio, con Python y GCC/MinGW disponibles:
 
 ```powershell
-python tuning.py export --team A2
+python tuning.py export-gui
 ```
 
-Se crean `submission/optcontestA2.zip` y su SHA-256. La exportación fija los parámetros de `cpp-ig-r400`; el exportador genérico del laboratorio conserva los parámetros originales.
+El ZIP y su SHA-256 se guardan en `submission/gui/`.
 
 ## Aplicación gráfica para Windows
 
@@ -35,7 +31,7 @@ python tuning.py build-gui
 .\build\OptContest-GUI.exe
 ```
 
-Pulsa **Abrir TXT…** para cargar una instancia y ver sus duraciones por orden y máquina. Pulsa **Optimizar** para ejecutar Iterated Greedy r400 con un presupuesto de 57 segundos de CPU. La gráfica muestra el mejor Fmed encontrado y **Ver en la mejor secuencia** ordena la matriz conforme al resultado. Puedes seleccionar y copiar la secuencia.
+Pulsa **Abrir TXT…** para cargar una instancia y ver sus duraciones por orden y máquina. Pulsa **Optimizar** para ejecutar Iterated Greedy r400 con un límite de 60 segundos de reloj. La gráfica muestra el mejor Fmed encontrado y **Ver en la mejor secuencia** ordena la matriz conforme al resultado. Puedes seleccionar y copiar la secuencia.
 
 **CPU de cálculo** mide el trabajo del hilo que ejecuta la búsqueda. **Tiempo total** mide el tiempo de reloj desde que pulsas **Optimizar** hasta que termina el cálculo. Si pulsas **Cancelar**, se muestra el mejor resultado alcanzado hasta ese momento. [Medición de CPU por hilo en Windows](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadtimes).
 
