@@ -2,9 +2,9 @@
 
 ## Candidato publicado
 
-**Equipo A2: C++20, Iterated Greedy secuencial, destruccion de 6 ordenes, temperatura max(1, 0.01 x coste inicial), reinicio tras 400 ciclos sin mejora global y 57 segundos de CPU.**
+**Equipo A2: C++20, Iterated Greedy secuencial, destruccion de 6 ordenes, temperatura max(1, 0.01 x coste inicial), reinicio tras 400 ciclos sin mejora global y un limite de 60 segundos de reloj en la entrega v1.0.1.**
 
-La release congela `cpp-ig-r400`. La entrada de entrega llama expresamente a `ig_search<6,100,400>`; la funcion base del laboratorio conserva el reinicio a 200. El ejecutable se enlaza estaticamente con los runtimes de GCC/MinGW para funcionar con las DLL del propio Windows.
+Las comparaciones de este documento usaron un presupuesto de 57 segundos de CPU. La entrega v1.0.1 cambia el limite de ejecucion y mantiene el candidato `cpp-ig-r400`. La entrada de entrega llama expresamente a `ig_search<6,100,400>`; la funcion base del laboratorio conserva el reinicio a 200. El ejecutable se enlaza estaticamente con los runtimes de GCC/MinGW para funcionar con las DLL del propio Windows.
 
 ## Que se minimiza
 
@@ -129,4 +129,4 @@ Equipo de validacion: **13th Gen Intel(R) Core(TM) i7-13620H**, Windows (Windows
 
 Los [resumenes, CSV y manifiestos](results/) conservan la configuracion original de cada fase. El [ZIP de resultados](https://github.com/Joseleelsuper/OptContest/releases/download/v1.0.0/optcontest-resultados.zip) contiene tambien los JSONL originales y los informes HTML navegables tras extraerlo. Los datos se distribuyen separados de la entrega A2.
 
-La [seleccion final](results/ig-tuning/selection.json) registra la decision y el intervalo. La revision experimental del ajuste es `c64664b`; esta release anade empaquetado estatico, identificadores de equipo alfanumericos e instrucciones, sin cambiar la busqueda r400 validada.
+La [seleccion final](results/ig-tuning/selection.json) registra la decision y el intervalo. La revision experimental del ajuste es `c64664b`; la release v1.0.0 anadio empaquetado estatico, identificadores de equipo alfanumericos e instrucciones, sin cambiar la busqueda r400 validada.

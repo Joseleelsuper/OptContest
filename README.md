@@ -4,9 +4,9 @@ Banco de pruebas para minimizar **Fmed** en un flow shop permutacional: cinco al
 
 ## Entrega A2
 
-La entrega seleccionada es **C++/IG secuencial, destrucción de 6 órdenes, temperatura del 1 % del coste inicial y reinicio tras 400 ciclos sin mejora global**, con 57 s de CPU por ejecución.
+La entrega seleccionada es **C++/IG secuencial, destrucción de 6 órdenes, temperatura del 1 % del coste inicial y reinicio tras 400 ciclos sin mejora global**, con un límite de 60 s de reloj por ejecución.
 
-Descarga [optcontestA2.zip en la release v1.0.0](https://github.com/Joseleelsuper/OptContest/releases/tag/v1.0.0), extráelo y coloca `test.txt` junto al ejecutable. Desde PowerShell, en esa carpeta:
+Descarga [optcontestA2.zip en la release v1.0.1](https://github.com/Joseleelsuper/OptContest/releases/tag/v1.0.1), extráelo y coloca `test.txt` junto al ejecutable. Desde PowerShell, en esa carpeta:
 
 ```powershell
 .\optcontestA2.exe
@@ -16,7 +16,7 @@ El ejecutable devuelve **Fmed, CPU y secuencia**, en tres líneas, sin necesitar
 
 - [Instrucciones de entrega y compilación](docs/ENTREGA.md).
 - [Algoritmos, metodología, resultados y límites de la comparación](docs/RESULTADOS.md).
-- [Notas de la release](docs/RELEASE-v1.0.0.md).
+- [Notas de la release](docs/RELEASE-v1.0.1.md).
 
 Para generar de nuevo el ZIP desde el repositorio, con Python y GCC/MinGW disponibles:
 

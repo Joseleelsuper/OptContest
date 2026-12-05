@@ -2,6 +2,7 @@
 #define NOMINMAX
 #include <windows.h>
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <fstream>
@@ -220,8 +221,15 @@ inline std::string algorithm(int argc, char** argv) {
     return "ig";
 }
 
-inline int run(int argc, char** argv, void (*solve)(Search&), const std::string& selected, bool contest = false) {
+inline int run(int argc, char** argv, void (*solve)(Search&), const std::string& selected, bool contest = false,
+               std::chrono::milliseconds wall_budget = {}) {
     try {
+        using Clock = std::chrono::steady_clock;
+        struct WallBudget {
+            Clock::time_point deadline;
+            bool limit_cpu;
+        };
+        WallBudget wall{Clock::now() + wall_budget, false};
         std::string path = "test.txt";
         std::random_device entropy;
         std::uint64_t seed = (std::uint64_t(entropy()) << 32) ^ entropy();
@@ -252,6 +260,14 @@ inline int run(int argc, char** argv, void (*solve)(Search&), const std::string&
         auto instance = read_instance(file);
         const int n = instance.jobs;
         Search s(n, instance.machines, std::move(instance.durations), seed, cpu, limit);
+        if (wall_budget.count() > 0) {
+            wall.limit_cpu = has_cpu;
+            s.budget_context = &wall;
+            s.budget_reached = [](const Search& search, void* context) {
+                const auto& budget = *static_cast<const WallBudget*>(context);
+                return Clock::now() >= budget.deadline || (budget.limit_cpu && cpu_time() >= search.cpu_limit);
+            };
+        }
         solve(s);
         auto print_sequence = [](const Sequence& q, bool json) {
             if (json) std::cout << '[';

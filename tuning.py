@@ -142,7 +142,15 @@ def export(team, destination=None):
     name = entry.stem
     destruction, temperature, restart = VARIANTS[DELIVERY]
     solve = f"ig_search<{destruction},{temperature},{restart}>"
-    entry.write_text(f'#include "ig.hpp"\nint main(int argc, char** argv) {{ return run(argc, argv, {solve}, "ig", true); }}\n', encoding="utf-8")
+    entry.write_text(
+        '#include "ig.hpp"\n'
+        'int main(int argc, char** argv) {\n'
+        '    // Reserve one second of the limit for process startup, output and exit.\n'
+        '    constexpr auto search_budget = std::chrono::seconds(59);\n'
+        f'    return run(argc, argv, {solve}, "ig", true, search_budget);\n'
+        '}\n',
+        encoding="utf-8",
+    )
     flags = [*FLAGS, "-static"]
     bench.call(["g++", *flags, entry, "-o", folder / f"{name}.exe"])
     (folder / "leeme.txt").write_text(
@@ -150,7 +158,8 @@ def export(team, destination=None):
         f"1. Extrae el ZIP en una carpeta.\n2. Coloca test.txt en esa carpeta.\n"
         f"3. Abre PowerShell en esa carpeta y ejecuta:\n\n.\\{name}.exe\n\n"
         "Salida, en tres lineas: Fmed, segundos de CPU y secuencia de ordenes desde 1.\n"
-        "Presupuesto: 57 segundos de CPU, incluidos arranque e inicializacion.\n"
+        "Limite: 60 segundos de reloj. La busqueda se detiene a los 59 s para escribir el resultado.\n"
+        "La segunda linea sigue indicando los segundos de CPU consumidos.\n"
         f"Parametros: destruccion de hasta {destruction} ordenes, temperatura max(1, {temperature / 10000:g} * coste inicial), "
         f"reinicio tras {restart} ciclos sin mejora global.\n"
         "Cada ejecucion sin semilla explicita utiliza una semilla nueva.\n"

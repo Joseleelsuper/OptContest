@@ -1,6 +1,6 @@
 # Entrega del equipo A2
 
-Descarga **optcontestA2.zip** de la [release v1.0.0](https://github.com/Joseleelsuper/OptContest/releases/tag/v1.0.0).
+Descarga **optcontestA2.zip** de la [release v1.0.1](https://github.com/Joseleelsuper/OptContest/releases/tag/v1.0.1).
 
 1. Extrae el ZIP en una carpeta.
 2. Coloca el archivo de evaluación, llamado exactamente `test.txt`, en esa carpeta.
@@ -18,7 +18,7 @@ La salida consta de tres líneas, en este orden:
 2. **CPU**: segundos de CPU del proceso, incluidos arranque e inicialización.
 3. **Secuencia**: todas las órdenes, numeradas desde uno, separadas por espacios.
 
-El presupuesto interno es de 57 segundos de CPU. El tiempo de reloj puede ser mayor si Windows reparte el procesador con otras tareas. El programa usa un hilo y una semilla nueva en cada ejecución normal.
+El límite de la entrega es de **60 segundos de reloj**. El programa mide el tiempo desde su inicio y detiene la búsqueda a partir de los 59 s para escribir la mejor solución encontrada antes de cerrar. La segunda línea indica los segundos de CPU consumidos. El programa usa un hilo y una semilla nueva en cada ejecución normal.
 
 ## Archivos del ZIP
 
